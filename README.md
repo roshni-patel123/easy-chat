@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Chat MVC App
 
 Realtime messaging app (WhatsApp-style UI) built with **Node.js**, **Express**, **Socket.IO**, **Sequelize**, and **MySQL**.
@@ -278,3 +279,6 @@ Realtime events go through **Socket.IO** (send, seen, typing, reactions, polls, 
 ## License
 
 ISC
+=======
+# easy-chat
+>>>>>>> 6ee04cc5b662e298a812bed7df91396dfe3303d3
