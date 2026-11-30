@@ -1,0 +1,57 @@
+<main class="chat-shell">
+  <header class="chat-header">
+    <div>
+      <p class="eyebrow">Room</p>
+      <h1><%= room %></h1>
+    </div>
+    <a class="leave-link" href="/">Leave</a>
+  </header>
+
+  <section class="chat-window" aria-live="polite">
+    <ul id="messages" class="messages"></ul>
+  </section>
+
+  <section class="composer">
+    <div class="composer-tools">
+      <button id="emoji-toggle" class="tool-button" type="button" aria-label="Open emoji picker" aria-expanded="false" aria-controls="emoji-panel">&#128512;</button>
+      <button id="gif-toggle" class="tool-button" type="button" aria-expanded="false" aria-controls="gif-panel">GIF</button>
+      <button id="image-button" class="tool-button" type="button" aria-label="Send image">Image</button>
+      <button id="document-button" class="tool-button" type="button" aria-label="Attach document">File</button>
+      <input id="image-input" type="file" accept="image/*" multiple hidden>
+      <input id="document-input" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv" multiple hidden>
+    </div>
+
+    <div id="emoji-panel" class="picker-panel emoji-panel" hidden>
+      <input id="emoji-search" class="picker-search" type="search" placeholder="Search emojis like smile, heart, food" autocomplete="off">
+      <div id="emoji-tabs" class="emoji-tabs" aria-label="Emoji categories"></div>
+      <div id="emoji-grid" class="emoji-grid"></div>
+    </div>
+
+    <div id="gif-panel" class="picker-panel gif-panel" hidden>
+      <input id="gif-search" class="picker-search" type="search" placeholder="Search GIFs like happy, dance, thanks" autocomplete="off">
+      <div id="gif-status" class="picker-status">Trending GIFs</div>
+      <div id="gif-grid" class="gif-grid"></div>
+      <div class="gif-url-row">
+        <input id="gif-url" class="picker-search" type="url" placeholder="Or paste a direct .gif URL">
+        <button id="insert-gif-url" type="button">Send GIF</button>
+      </div>
+    </div>
+
+    <form id="message-form" class="message-form">
+      <div id="attachment-preview" class="attachment-preview" hidden></div>
+      <input id="message-input" type="text" maxlength="1000" placeholder="Type text, emojis, special characters, or paste a GIF link" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+  window.chatConfig = {
+    username: <%- JSON.stringify(username) %>,
+    room: <%- JSON.stringify(room) %>
+  };
+</script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/chat.js"></script>

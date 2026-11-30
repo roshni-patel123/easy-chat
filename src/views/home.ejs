@@ -1,0 +1,66 @@
+<main class="join-shell has-room-list">
+  <section class="join-panel">
+    <p class="eyebrow">Realtime room chat</p>
+    <h1>Join a conversation</h1>
+    <p class="intro">Enter your display name and a room name to start chatting live.</p>
+
+    <% if (error) { %>
+      <div class="alert" role="alert"><%= error %></div>
+    <% } %>
+
+    <form class="join-form" action="/chat" method="GET">
+      <label for="username">Your name</label>
+      <input
+        id="username"
+        name="username"
+        type="text"
+        maxlength="40"
+        value="<%= values.username %>"
+        required
+      >
+
+      <label for="room">Room name</label>
+      <input
+        id="room"
+        name="room"
+        type="text"
+        maxlength="60"
+        value="<%= values.room %>"
+        required
+      >
+
+      <button type="submit">Join room</button>
+    </form>
+  </section>
+
+  <section class="rooms-panel">
+    <div class="panel-heading">
+      <p class="eyebrow">Chats</p>
+      <h2>Recent rooms</h2>
+    </div>
+
+    <% if (rooms && rooms.length) { %>
+      <ul class="room-list">
+        <% rooms.forEach((chatRoom) => { %>
+          <li>
+            <button class="room-choice" type="button" data-room="<%= chatRoom.name %>">
+              <span><%= chatRoom.name %></span>
+              <small><%= chatRoom.messageCount %> messages</small>
+            </button>
+          </li>
+        <% }) %>
+      </ul>
+    <% } else { %>
+      <p class="empty-state">No rooms yet. Create the first one.</p>
+    <% } %>
+  </section>
+</main>
+
+<script>
+  document.querySelectorAll('.room-choice').forEach((button) => {
+    button.addEventListener('click', () => {
+      document.getElementById('room').value = button.dataset.room;
+      document.getElementById('username').focus();
+    });
+  });
+</script>

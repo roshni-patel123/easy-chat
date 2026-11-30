@@ -1,0 +1,27 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-error.log*
+*.log
+server.err.log
+server.out.log
+
+# Local dumps / binaries (do not commit secrets or large dumps)
+ngrok.exe
+chat_mvc_app_prod*.sql
+*.sql.gz
+
+# Scratch / local experiments
+scratch/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Uploads (keep folder)
+uploads/*
+!uploads/.gitkeep
